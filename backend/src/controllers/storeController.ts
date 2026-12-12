@@ -11,7 +11,7 @@ export const getStores = async (req: Request, res: Response, next: NextFunction)
 
     const filter: any = { status: 'APPROVED' };
 
-    if (city && city !== 'All') {
+    if (city && city !== 'All' && city !== 'Current Location') {
       filter.city = { $regex: new RegExp(city as string, 'i') };
     }
 

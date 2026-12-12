@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { connectDB, isDbConnected } from './config/db';
+import { connectDB, isDbConnected, getDbStatus } from './config/db';
 import { errorHandler } from './middleware/errorHandler';
 import { checkAndExpireReservations } from './utils/reservationExpiry';
 
@@ -72,14 +72,32 @@ app.use(express.urlencoded({ extended: true }));
 
 // Health Check Endpoint (Render Zero-Downtime & Monitoring)
 app.get('/api/health', (_req, res) => {
-  const dbStatus = isDbConnected() ? 'connected' : 'connecting';
+  const dbState = getDbStatus();
   res.status(200).json({
     status: 'ok',
     service: 'NearStyle API',
-    database: dbStatus,
+    database: dbState.state,
+    dbConnected: dbState.connected,
+    ...(dbState.error && { dbMessage: dbState.error }),
     environment: process.env.NODE_ENV || 'development',
     timestamp: new Date().toISOString(),
   });
+});
+
+// Fail fast if MongoDB is disconnected instead of hanging on Mongoose buffering timeouts
+app.use('/api', (req, res, next) => {
+  if (!isDbConnected()) {
+    const dbState = getDbStatus();
+    res.status(503).json({
+      message:
+        dbState.state === 'missing_uri'
+          ? 'Database is not configured (MONGO_URI is missing on the server).'
+          : 'Database connection is currently unavailable. Please ensure MongoDB is running.',
+      database: dbState.state,
+    });
+    return;
+  }
+  next();
 });
 
 // Mount API Endpoints
@@ -94,6 +112,11 @@ app.use('/api/reviews', reviewRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/admin', adminRoutes);
+
+// 404 handler for unknown API endpoints
+app.use('/api/*', (req, res) => {
+  res.status(404).json({ message: `API route not found: ${req.method} ${req.originalUrl}` });
+});
 
 // Root informational endpoint
 app.get('/', (_req, res) => {

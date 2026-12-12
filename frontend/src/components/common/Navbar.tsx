@@ -44,6 +44,14 @@ export const Navbar: React.FC = () => {
     }
   };
 
+  const handleQuickDemo = async (role: 'CUSTOMER' | 'SHOPKEEPER' | 'ADMIN') => {
+    const ok = await quickLoginDemo(role);
+    if (!ok) return;
+    if (role === 'SHOPKEEPER') navigate('/shopkeeper/dashboard');
+    else if (role === 'ADMIN') navigate('/admin/dashboard');
+    else navigate('/');
+  };
+
   const isCustomer = !user || user.role === 'CUSTOMER';
   const isShopkeeper = user?.role === 'SHOPKEEPER';
   const isAdmin = user?.role === 'ADMIN';
@@ -64,19 +72,19 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-3">
             <span className="text-[11px] text-slate-400 hidden md:inline">Quick Demo Sign-In:</span>
             <button
-              onClick={() => quickLoginDemo('CUSTOMER')}
+              onClick={() => handleQuickDemo('CUSTOMER')}
               className="text-[11px] font-semibold text-brand-300 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-2 py-0.5 rounded-md"
             >
               Demo Customer
             </button>
             <button
-              onClick={() => quickLoginDemo('SHOPKEEPER')}
+              onClick={() => handleQuickDemo('SHOPKEEPER')}
               className="text-[11px] font-semibold text-amber-300 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-2 py-0.5 rounded-md"
             >
               Demo Shopkeeper
             </button>
             <button
-              onClick={() => quickLoginDemo('ADMIN')}
+              onClick={() => handleQuickDemo('ADMIN')}
               className="text-[11px] font-semibold text-rose-300 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-2 py-0.5 rounded-md"
             >
               Demo Admin

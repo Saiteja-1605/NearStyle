@@ -15,7 +15,7 @@ interface AuthContextType {
   loginAdmin: (data: any) => Promise<void>;
   logout: () => void;
   updateUserProfile: (data: any) => Promise<void>;
-  quickLoginDemo: (role: UserRole) => Promise<void>;
+  quickLoginDemo: (role: UserRole) => Promise<boolean>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -146,7 +146,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   // Quick 1-click Demo Account Login Helper
-  const quickLoginDemo = async (role: UserRole) => {
+  const quickLoginDemo = async (role: UserRole): Promise<boolean> => {
     try {
       if (role === 'CUSTOMER') {
         await loginCustomer({ email: 'demo.customer@nearstyle.com', password: 'Demo@123' });
@@ -155,8 +155,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } else if (role === 'ADMIN') {
         await loginAdmin({ email: 'demo.admin@nearstyle.com', password: 'Demo@123' });
       }
+      return true;
     } catch (err: any) {
       error(err.message || `Failed to sign in to demo ${role.toLowerCase()} account.`);
+      return false;
     }
   };
 

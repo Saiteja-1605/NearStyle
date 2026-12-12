@@ -242,7 +242,7 @@ export const demoProductsRaw = [
     discountPrice: 1999,
     description: 'Stretch denim with authentic whiskering, brass rivets, and five-pocket utility styling.',
     images: [
-      'https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80',
     ],
     colors: ['Indigo Blue', 'Mid Wash'],
     sizes: [
@@ -408,7 +408,7 @@ export const demoProductsRaw = [
     discountPrice: 1899,
     description: 'Handcrafted white thread Chikankari on soft mulmul fabric, paired with cropped palazzo.',
     images: [
-      'https://images.unsplash.com/photo-1583391733975-22d4f26ca4a3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80',
     ],
     colors: ['Powder Blue', 'Lilac'],
     sizes: [

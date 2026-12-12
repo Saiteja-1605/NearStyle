@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import {
   Truck,
   Store,
@@ -29,6 +29,7 @@ export const Checkout: React.FC = () => {
   const [orderType, setOrderType] = useState<OrderType>('HOME_DELIVERY');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('DEMO_PAYMENT');
   const [loading, setLoading] = useState(false);
+  const [orderPlaced, setOrderPlaced] = useState(false);
 
   // Address fields
   const [fullName, setFullName] = useState(user?.name || '');
@@ -38,9 +39,8 @@ export const Checkout: React.FC = () => {
   const [city, setCity] = useState(user?.address?.city || 'Mumbai');
   const [pincode, setPincode] = useState(user?.address?.pincode || '400050');
 
-  if (cart.length === 0) {
-    navigate('/cart');
-    return null;
+  if (cart.length === 0 && !orderPlaced) {
+    return <Navigate to="/cart" replace />;
   }
 
   const finalDeliveryFee = orderType === 'STORE_PICKUP' ? 0 : deliveryFee;
@@ -86,6 +86,7 @@ export const Checkout: React.FC = () => {
         paymentMethod,
       });
 
+      setOrderPlaced(true);
       clearCart();
       success('Order confirmed successfully!');
       navigate(`/orders/${res.data.order._id}`);

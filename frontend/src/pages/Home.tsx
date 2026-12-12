@@ -25,7 +25,7 @@ const POPULAR_CATEGORIES = [
   { name: 'Dresses', count: '15+ Styles', image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=400&q=80', query: 'category=Women&subcategory=Dresses' },
   { name: 'Ethnic Kurtas', count: '10+ Styles', image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80', query: 'subcategory=Kurtas' },
   { name: 'Silk Sarees', count: '8+ Styles', image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=400&q=80', query: 'subcategory=Sarees' },
-  { name: 'Denim & Jeans', count: '14+ Styles', image: 'https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=400&q=80', query: 'subcategory=Jeans' },
+  { name: 'Denim & Jeans', count: '14+ Styles', image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=400&q=80', query: 'subcategory=Jeans' },
   { name: 'Footwear', count: '9+ Styles', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80', query: 'category=Footwear' },
 ];
 
@@ -49,7 +49,11 @@ export const Home: React.FC = () => {
         const coordsParam = userCoords ? `&lat=${userCoords.lat}&lng=${userCoords.lng}` : '';
 
         // Fetch stores
-        const storesRes = await api.get(`/stores?city=${selectedLocation.city}${coordsParam}`);
+        const cityParam =
+          selectedLocation.city && selectedLocation.city !== 'Current Location'
+            ? `city=${encodeURIComponent(selectedLocation.city)}`
+            : '';
+        const storesRes = await api.get(`/stores?${cityParam}${coordsParam}`);
         setStores((storesRes.data || []).slice(0, 4));
 
         // Fetch trending & arrivals
